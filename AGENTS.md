@@ -4,9 +4,7 @@ Owner-maintained JavaScript grammar continued independently from `tree-sitter/tr
 `docs/decisions/ADR-0001-continue-from-upstream.md` for the baseline. Keep its upstream ref local and upstream tag
 fetching disabled. Adopt upstream changes deliberately.
 
-`go-treesitter` records its grammar commit and CLI pins in `tools/gen/pins.json`. Propose this repository's latest
-release tag in a separate PR under go-treesitter ADR-0024 rule 7, with a comparison against its current pin and owner
-approval. go-treesitter regenerates `src/parser.c` with its own pinned CLI.
+Consumers are Rust programs that depend on a release tag of this repository (ADR-0002).
 
 ## Rules
 
@@ -19,10 +17,8 @@ approval. go-treesitter regenerates `src/parser.c` with its own pinned CLI.
   `gh release view -R tree-sitter/tree-sitter`. Move the pin in its own PR. Regenerate, compare full CSTs on the
   fixed inputs (`tree-sitter parse` before and after), and record generated-code differences. Use a patch release for identical trees and the SemVer rules
   below for changed trees.
-- `src/scanner.c` carries the JSX bare-ampersand fix (origin PR #388, identical to go-treesitter's ADR-0023 patch
-  record 0001). ASCII-only digit checks and #63's restructured quoted-attribute scan followed, so it no longer equals
-  that record's result. go-treesitter retires the patch only in an approved pin move to a release containing the fix
-  (its ADR-0024 7.6).
+- `src/scanner.c` carries the JSX bare-ampersand fix (origin PR 388). ASCII-only digit checks and the restructured
+  quoted-attribute scan (#63) followed, so it no longer equals the origin PR's scanner hunks.
 - Releases are `vMAJOR.MINOR.PATCH` annotated tags with a GitHub Release without binaries. Find the latest tag with
   `gh release view -R wotjr1649/tree-sitter-javascript`. Record every release in `CHANGELOG.md` (Keep a Changelog).
   Batch breaking changes into one major release.

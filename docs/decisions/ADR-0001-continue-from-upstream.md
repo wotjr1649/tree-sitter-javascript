@@ -1,6 +1,6 @@
 # ADR-0001: Continue from upstream v0.25.0
 
-- Status: accepted (owner decision, 2026-11-18)
+- Status: accepted (owner decision, 2026-11-18); partly superseded by ADR-0002 (consumers, CI and oracle)
 - Date: 2026-11-18
 - Amended: 2026-11-19 (decision 3, owner-approved)
 - Amended: 2026-11-19 (decisions 3 and 4, release versions from v2.0.0, owner-approved)

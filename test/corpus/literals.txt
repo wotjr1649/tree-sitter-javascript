@@ -210,7 +210,7 @@ JSX with bare ampersands in text
 				(identifier)))))
 
 ============================================================
-JSX bare ampersand (go-treesitter 0001): leading-ampersand
+JSX bare ampersand (origin PR 388): leading-ampersand
 ============================================================
 
 <p>& a</p>
@@ -227,7 +227,7 @@ JSX bare ampersand (go-treesitter 0001): leading-ampersand
         (identifier)))))
 
 ============================================================
-JSX bare ampersand (go-treesitter 0001): embedded-ampersand
+JSX bare ampersand (origin PR 388): embedded-ampersand
 ============================================================
 
 <p>a & b</p>
@@ -244,7 +244,7 @@ JSX bare ampersand (go-treesitter 0001): embedded-ampersand
         (identifier)))))
 
 ============================================================
-JSX bare ampersand (go-treesitter 0001): trailing-ampersand
+JSX bare ampersand (origin PR 388): trailing-ampersand
 ============================================================
 
 <p>a &</p>
@@ -261,7 +261,7 @@ JSX bare ampersand (go-treesitter 0001): trailing-ampersand
         (identifier)))))
 
 ============================================================
-JSX bare ampersand (go-treesitter 0001): hangul-after-ampersand
+JSX bare ampersand (origin PR 388): hangul-after-ampersand
 ============================================================
 
 <p>&한글</p>
@@ -278,7 +278,7 @@ JSX bare ampersand (go-treesitter 0001): hangul-after-ampersand
         (identifier)))))
 
 ============================================================
-JSX bare ampersand (go-treesitter 0001): no-semicolon
+JSX bare ampersand (origin PR 388): no-semicolon
 ============================================================
 
 <p>&foo</p>
@@ -295,7 +295,7 @@ JSX bare ampersand (go-treesitter 0001): no-semicolon
         (identifier)))))
 
 ============================================================
-JSX bare ampersand (go-treesitter 0001): nested-text-and-entity
+JSX bare ampersand (origin PR 388): nested-text-and-entity
 ============================================================
 
 <p>&<b>한 &amp; 글 &</b>&</p>
@@ -321,7 +321,7 @@ JSX bare ampersand (go-treesitter 0001): nested-text-and-entity
         (identifier)))))
 
 ============================================================
-JSX bare ampersand (go-treesitter 0001): adjacent-ampersands-and-entity
+JSX bare ampersand (origin PR 388): adjacent-ampersands-and-entity
 ============================================================
 
 <p>&&amp;&</p>
@@ -340,7 +340,7 @@ JSX bare ampersand (go-treesitter 0001): adjacent-ampersands-and-entity
         (identifier)))))
 
 ============================================================
-JSX bare ampersand (go-treesitter 0001): entities-attribute-and-expression
+JSX bare ampersand (origin PR 388): entities-attribute-and-expression
 ============================================================
 
 <p title="한 > & &amp;">{a & b}a&#65;b&#x41;c</p>
