@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Simplify CI for Rust consumers. CI now runs the generated-source check, `tree-sitter test`, `cargo test` on Linux,
+  Windows and macOS, the examples parse, fuzz, lint and the node-types snapshot. Removed the Swift, Swift 5.9, Go,
+  Node and Python binding test jobs and steps, the cross-platform tree dump and compare jobs, the parse-instruction
+  benchmark job, the parser-cost report, the Go oracle replay module and the N-of-M input snapshot. The binding
+  template files stay. Parser trees are unchanged.
+- Replace the Go oracle replay with a Rust integration test (`tests/oracle.rs`) with the same per-case outcomes on all
+  3,064 cases, and add `tests/manifests.rs` for version, ABI and name agreement. The oracle verdict regeneration job
+  runs on `workflow_dispatch` only.
+
 ## [4.4.0] - 2026-11-22
 
 ### Added

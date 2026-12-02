@@ -1,7 +1,7 @@
 # Defect discovery
 
 Finds the places where this grammar fails on valid JavaScript/JSX, at scale. Local outputs default to `build/discovery/`
-(git-ignored). The on-demand cross-platform CST comparison uses the fetch and collect steps. The committed oracle
+(git-ignored). The committed oracle
 (`../README.md`) guards fixes. Early errors are counted separately.
 
 Inputs (pinned in `manifest.json`):
@@ -12,17 +12,14 @@ Inputs (pinned in `manifest.json`):
 | `npm` | JS/JSX/MJS/CJS files of the packages in `manifest.json`, pinned by version and tarball sha256/sha512 (`.mjs` module, `.cjs` script, `.js` tried as script and as module; a package may limit itself with `include`) | The tools: a file is valid when both accept it for some source type |
 | `babel-jsx` | `input.*` files of `packages/babel-parser/test/fixtures/jsx` of `babel/babel` at the pinned commit (JSX has no test262) | The tools (Babel is one of them, so only agreement counts). The fixtures' `options.json` is not read: each input is tried as module and as script and the first type both tools accept decides, so this set finds inputs on which the tools agree in some context, not the fixture's own verdict (`errors/html-comment-module` is a valid script and an invalid module) |
 
-The cross-platform comparison checks the selected valid counts in `xplat_valid_counts`. Recount the valid inputs
-when changing the input or reference-parser pins.
+`xplat_valid_counts` records the selected valid counts per set. Recount the valid inputs when changing the input or
+reference-parser pins.
 
 Babel 8.1.2 and oxc 0.159.0 answer with the exact options of `../run.mjs` (JSX and Stage 3 decorators in Babel, `errorRecovery`, `showSemanticErrors`).
 Their classes are `accept` (no error), `early` (Babel: recovered errors only; oxc: errors only with `showSemanticErrors`) and
 `syntax` (a parse error). This grammar is run through the Go binding of the repository by `tsparse`, with the faithfulness
-rule of `../replay` (no ERROR, MISSING or zero-width node, leaves cover the input); the rule is copied (`scan` and `isGap`
-in `tsparse/main.go` follow `flatten`/`analyze`/`isGap` of `../replay/judge.go`), not shared, because `../replay` is a `main`
-package. To share it, move that judgement into a package that is not `main` and import it from both, as its own change after
-PR #27 (`oracle/replay -dump`: trees with fields and byte ranges for any `{id, source}` JSONL) has merged, since #27 edits
-`replay/main.go`. `structure.mjs` could then read `-dump` output instead of `tsparse -serve`'s node list.
+rule of `../../tests/oracle.rs` (no ERROR, MISSING or zero-width node, leaves cover the input); the rule is copied (`scan` and `isGap`
+in `tsparse/main.go` follow `flatten`/`analyze`/`is_gap` there), not shared.
 
 ## Categories
 
