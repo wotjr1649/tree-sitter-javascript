@@ -17,7 +17,7 @@ approval. go-treesitter regenerates `src/parser.c` with its own pinned CLI.
   optimize-off pragmas (CI checks it).
 - The CLI pin is `devDependencies.tree-sitter-cli` in `package.json`. Find the latest stable release with
   `gh release view -R tree-sitter/tree-sitter`. Move the pin in its own PR. Regenerate, compare full CSTs on the
-  fixed inputs, and record generated-code differences. Use a patch release for identical trees and the SemVer rules
+  fixed inputs (`tree-sitter parse` before and after), and record generated-code differences. Use a patch release for identical trees and the SemVer rules
   below for changed trees.
 - `src/scanner.c` carries the JSX bare-ampersand fix (origin PR #388, identical to go-treesitter's ADR-0023 patch
   record 0001). ASCII-only digit checks and #63's restructured quoted-attribute scan followed, so it no longer equals
@@ -44,16 +44,20 @@ approval. go-treesitter regenerates `src/parser.c` with its own pinned CLI.
 - Hyphens after a dot in JSX member tag names (e.g. `<A.b-c/>`) are a non-goal and remain syntax errors.
 - The generate command and CMake default read the ABI from `ci/tree-sitter-abi.txt`. Binding runtime lower bounds
   are in the binding manifests. Changing the ABI or a runtime lower bound requires owner approval and a major release.
-  CI tests Python under `ci/python-constraints.txt` and Swift with `--force-resolved-versions`. Every binding test
-  sets the language on a parser and parses a small input. `Package.swift` declares the `swift-tools-version` its
-  SwiftTreeSitter dependency requires; change it only together with that dependency.
+  CI tests the Rust binding only (`cargo test` on Linux, Windows and macOS); the Go, Node, Python, Swift and other
+  binding templates stay in the repository, untested by CI, because the consumers are Rust programs. The Rust
+  binding test sets the language on a parser and parses a small input. `Package.swift` declares the
+  `swift-tools-version` its SwiftTreeSitter dependency requires; change it only together with that dependency.
 - Keep the grammar name `javascript` and the C symbol `tree_sitter_javascript`.
 - Keep the v4.1.0 external-token names and order throughout 4.x because TypeScript vendors them,
   and make any change to either in a major release.
+- CI keeps the generated-source check, `tree-sitter test`, `cargo test` (the binding test, the oracle replay in
+  `tests/oracle.rs` and the version, ABI and name agreement in `tests/manifests.rs`), the examples parse, fuzz, lint
+  and the node-types snapshot. The oracle verdict regeneration is `workflow_dispatch` only.
 - A fix starts from a failing case (corpus test or oracle case) and cites its evidence. Existing corpus tests keep
   passing unless the change alters them on purpose and says why.
 - Performance work ended with v4.4.0 (owner decision, 2026-11-22). The Linux Callgrind targets (N-of-M at or below 95 %
-  of v1.0.0 instructions, npm close to v1.0.0) are closed as not met. Change `grammar.js` or
+  of v1.0.0 instructions, npm close to v1.0.0) are closed as not met, and the Callgrind CI job and its input sets are removed. Change `grammar.js` or
   `src/scanner.c` for a defect, a CLI pin move or a downstream need, not for speed; reopening performance work needs
   owner approval.
 - Keep every copyright line in `LICENSE` and the attribution in `NOTICE` (MIT).

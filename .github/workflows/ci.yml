@@ -5,24 +5,16 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      tree_ref:
-        description: Git ref to compare across OSes (empty runs regular CI)
-        type: string
-      bench_refs:
-        description: 'Parse benchmark refs starting with v1.0.0 ("default" uses v1.0.0 v3.1.0 HEAD)'
-        type: string
-      bench_max_increase_pct:
-        description: Optional maximum instruction increase (%) over v1.0.0 per workload
-        type: string
+
+permissions:
+  contents: read
 
 concurrency:
-  group: ${{github.workflow}}-${{github.ref}}-${{ inputs.bench_refs && 'bench' || inputs.tree_ref && 'xplat' || 'ci' }}
+  group: ${{github.workflow}}-${{github.ref}}
   cancel-in-progress: true
 
 jobs:
   test:
-    if: ${{ !inputs.tree_ref && !inputs.bench_refs }}
     name: Test parser
     runs-on: ${{matrix.os}}
     strategy:
@@ -56,30 +48,20 @@ jobs:
             END { print "Main lexer cases: " (cases + 0); exit (blocked || !cases) }
           ' src/parser.c
           git diff --exit-code -- src
+      # The oracle replay and the repository guards are Rust integration tests (tests/), run by cargo test. The
+      # runner self-test in tests/oracle.rs needs the oracle's Node modules and skips itself without them.
+      - name: Install the oracle reference parsers
+        if: runner.os == 'Linux'
+        working-directory: oracle
+        run: npm ci --ignore-scripts
       - name: Run tests
         uses: tree-sitter/parser-test-action@v2
-        env:
-          # Test the 0.26.1 Python runtime; the package range (~=0.25) stays as the consumer lower bound.
-          PIP_CONSTRAINT: ${{github.workspace}}/ci/python-constraints.txt
         with:
           generate: false
           test-rust: true
-          test-node: true
-          test-python: true
-          # The action's Go test restores a Go build cache and has no input to turn it off (#21); see the steps below.
+          test-node: false
+          test-python: false
           test-go: false
-      - name: Set up Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: "1.23"
-          # No restored build cache: the Go binding #includes ../../src/parser.c and scanner.c, which the Go build
-          # cache does not track, so a cache from another commit would test that commit's grammar.
-          cache: false
-      - name: Test Go binding
-        run: go test -count=1 -v ./bindings/go
-      - name: Check Python runtime pin
-        shell: bash
-        run: python -c "import importlib.metadata as m; v = m.version('tree-sitter'); print(v); assert v == '0.26.1'"
       - name: Parse examples
         uses: tree-sitter/parse-action@v5
         with:
@@ -87,50 +69,8 @@ jobs:
             examples/*.js
             examples/*.jsx
 
-  swift:
-    if: ${{ !inputs.tree_ref && !inputs.bench_refs }}
-    name: Test Swift (${{matrix.os}})
-    runs-on: ${{matrix.os}}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, macos-15]
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-      - name: Set up Swift
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.1"
-      - name: Build module
-        run: |-
-          cp Package.resolved "$RUNNER_TEMP/Package.resolved"
-          swift build --build-tests --force-resolved-versions
-      - name: Run tests
-        run: swift test --skip-build -q
-      - name: Check Package.resolved is unchanged
-        run: cmp Package.resolved "$RUNNER_TEMP/Package.resolved"
-
-  swift-min:
-    if: ${{ !inputs.tree_ref && !inputs.bench_refs }}
-    name: Test Swift (tools 5.9)
-    runs-on: ubuntu-24.04
-    container: swift:5.9
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-      - name: Build module
-        run: |-
-          cp Package.resolved "$RUNNER_TEMP/Package.resolved"
-          swift build --build-tests --force-resolved-versions
-      - name: Run tests
-        run: swift test --skip-build -q
-      - name: Check Package.resolved is unchanged
-        run: cmp Package.resolved "$RUNNER_TEMP/Package.resolved"
-
   gates:
-    if: ${{ !inputs.tree_ref && !inputs.bench_refs }}
-    name: Node kinds and parser cost
+    name: Node types
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -144,13 +84,12 @@ jobs:
       - name: Check node types against test/node-types-snapshot.txt
         # Fails on removed types, lost multiplicity or previously optional fields or children becoming required.
         run: node scripts/node-types-snapshot.mjs
-      - name: Report the parser cost against the last release
-        # Report only, into the job summary; there is no budget yet.
-        run: node scripts/parser-cost.mjs
 
-  oracle:
-    if: ${{ !inputs.tree_ref && !inputs.bench_refs }}
-    name: Oracle replay
+  # Manual: regenerates oracle/verdicts.json with the pinned Babel and oxc and fails on any difference from the
+  # committed file. The replay of the verdicts against the grammar runs in the test job.
+  oracle-verdicts:
+    if: github.event_name == 'workflow_dispatch'
+    name: Oracle verdicts
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -159,13 +98,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: Set up Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: "1.23"
-          # No restored build cache: the Go binding #includes ../../src/parser.c and scanner.c, which the Go build
-          # cache does not track, so a cache from another commit would replay that commit's grammar.
-          cache: false
       - name: Install the reference parsers
         working-directory: oracle
         run: npm ci --ignore-scripts
@@ -174,185 +106,3 @@ jobs:
         run: |-
           node oracle/run.mjs
           git diff --exit-code -- oracle/verdicts.json
-      - name: Self-check the replay
-        working-directory: oracle/replay
-        run: go test -count=1 .
-      - name: Replay verdicts against the grammar
-        working-directory: oracle/replay
-        run: go run . -oracle ..
-
-  xplat-dump:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.tree_ref != '' }}
-    name: Dump CSTs (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-    env:
-      GIT_CONFIG_COUNT: "1"
-      GIT_CONFIG_KEY_0: core.autocrlf
-      GIT_CONFIG_VALUE_0: "false"
-      GOMAXPROCS: "3"
-      CGO_ENABLED: "1"
-    steps:
-      - name: Checkout comparison tools
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Checkout grammar and default inputs
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.tree_ref }}
-          path: build/xplat/target
-          persist-credentials: false
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          package-manager-cache: false
-      - name: Set up Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: "1.23"
-          # The cgo cache does not track the #included grammar sources.
-          cache: false
-      - name: Install the reference parsers
-        working-directory: oracle
-        run: npm ci --ignore-scripts
-      - name: Fetch and select discovery inputs
-        shell: bash
-        env:
-          npm_config_loglevel: error
-        run: |
-          work=build/xplat
-          node oracle/discover/fetch.mjs --data "$work/data"
-          RAYON_NUM_THREADS=3 node oracle/discover/collect.mjs --data "$work/data" --out "$work/oracle.jsonl"
-          mkdir -p "$work/dumps"
-          node scripts/xplat-inputs.mjs "$work/data" "$work/oracle.jsonl" "$work/discovery.jsonl" "$work/dumps/discovery-inputs.jsonl"
-      - name: Build replay and hash CSTs
-        shell: bash
-        run: |
-          work="$PWD/build/xplat"
-          target="$work/target"
-          replay="$work/replay$(go env GOEXE)"
-          mkdir -p "$work/dumps" "$target/oracle"
-          # Build the comparison tools against the selected checkout via replay's ../.. module replacement.
-          cp -R oracle/replay "$target/oracle/xplat-replay"
-          (cd "$target/oracle/xplat-replay" && go build -p 2 -o "$replay" .)
-          git -C "$target" rev-parse HEAD > "$work/dumps/commit.txt"
-          "$replay" -root "$target" -hash -dump "$work/dumps/default.jsonl" -input-list "$work/dumps/default-inputs.jsonl"
-          "$replay" -root "$target" -hash -dump "$work/dumps/n-of-m.jsonl" "$PWD/oracle/n-of-m/inputs.jsonl"
-          "$replay" -root "$target" -hash -dump "$work/dumps/discovery.jsonl" "$work/discovery.jsonl"
-      - name: Upload CST hashes
-        uses: actions/upload-artifact@v7
-        with:
-          name: cst-${{ matrix.os }}
-          path: build/xplat/dumps/
-          if-no-files-found: error
-          retention-days: 7
-
-  xplat-compare:
-    name: Compare CSTs across OSes
-    needs: xplat-dump
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout comparison tools
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          package-manager-cache: false
-      - name: Download CST hashes
-        uses: actions/download-artifact@v8
-        with:
-          pattern: cst-*
-          path: build/xplat
-      - name: Compare commits, inputs and CSTs
-        shell: bash
-        run: |
-          work=build/xplat
-          base="$work/cst-ubuntu-latest"
-          status=0
-          {
-            printf 'Ubuntu commit: %s\n' "$(cat "$base/commit.txt")"
-            for os in windows-latest macos-latest; do
-              head="$work/cst-$os"
-              printf '\n%s commit: %s\n' "$os" "$(cat "$head/commit.txt")"
-              if ! cmp -s "$base/commit.txt" "$head/commit.txt"; then
-                echo "Checked-out commits differ"
-                status=1
-              fi
-              for set in default n-of-m discovery; do
-                printf '\n## Ubuntu vs %s (%s)\n\n' "$os" "$set"
-                expected="$base/$set-inputs.jsonl"
-                if [ "$set" = n-of-m ]; then
-                  expected=oracle/n-of-m/inputs.jsonl
-                fi
-                node scripts/tree-diff.mjs "$base/$set.jsonl" "$head/$set.jsonl" --check --trees --inputs="$expected" || status=1
-              done
-            done
-          } > "$work/diff.md" 2>&1
-          exit "$status"
-      - name: Upload CST diff
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: cst-diff
-          path: build/xplat/diff.md
-          if-no-files-found: error
-          retention-days: 7
-
-  parse-bench:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.bench_refs != '' }}
-    name: Measure parser instructions
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout benchmark tools and refs
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          package-manager-cache: false
-      - name: Set up Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: "1.23"
-          cache: false
-      - name: Install Callgrind
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends valgrind time
-      # Benchmark the generated parser committed at each ref.
-      - name: Build, measure and compare
-        shell: bash
-        env:
-          BENCH_REFS: ${{ inputs.bench_refs }}
-          BENCH_MAX_INCREASE_PCT: ${{ inputs.bench_max_increase_pct }}
-          GOMAXPROCS: "3"
-          npm_config_loglevel: error
-        run: bash scripts/parse-bench.sh
-      - name: Upload benchmark evidence
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: parse-instructions
-          path: build/cibench/artifacts/
-          if-no-files-found: error
-          retention-days: 7
