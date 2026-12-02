@@ -107,6 +107,8 @@ needs the owner to reopen it first.
 
 ## Size and performance
 
+The scripts and input packs named below were removed after v4.4.0 (ADR-0002) and remain at that tag.
+
 The measurement used `scripts/parse-bench.c`'s workload: fresh parses, and a one-space edit followed by an
 incremental parse. It timed only the parse with `QueryPerformanceCounter` and counted runtime allocations with
 `ts_set_allocator`. Both versions were linked against go-tree-sitter v0.25.0's runtime with the same flags. The

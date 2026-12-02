@@ -118,18 +118,6 @@ this release (`ts-using-keyword-declarator.patch`, `ts-jsx-this-member.patch`):
   the TS and TSX corpus gives 111/112; the one failure, `Decorator with parenthesized expression`, is #357's and
   predates this release.
 
-## For go-treesitter
-
-- ADR-0023 patch record 0001 (the JSX bare-ampersand fix) is carried here: `src/scanner.c` has origin PR #388's
-  scanner hunks (J1). On top of it J1b adds ASCII-only digit checks, so the scanner no longer equals that record's
-  result; go-treesitter retires its patch only in its own, separately approved pin move to this release (its
-  ADR-0024 7.5 comparison against the old pin and 7.6).
-- Pin comparison inputs: the node-types change above; trees that change for 1.0.0-clean input; symbol ids and
-  `GrammarName()`; `src/parser.c` regenerated with CLI 0.27.2.
-- go-treesitter's default `dump_tree` records `ts_node_type`, fields and ranges: expect differences only for the
-  changed trees above. `tsg-query` output and some field diagnostics record `ts_node_symbol`: expect numeric
-  differences there as well.
-
 ## What else changes for a consumer
 
 - **No new node kind or field.** Existing query files (`queries/*.scm`) load unchanged; their captures change only

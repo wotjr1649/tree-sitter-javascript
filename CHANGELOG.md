@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replace the Go oracle replay with a Rust integration test (`tests/oracle.rs`) with the same per-case outcomes on all
   3,064 cases, and add `tests/manifests.rs` for version, ABI and name agreement. The oracle verdict regeneration job
   runs on `workflow_dispatch` only.
+- Document the consumers (Rust programs depending on a release tag) in the README section "Using from Rust", including the
+  C symbol clash with the upstream crate, and record the change in ADR-0002. Remove go-treesitter governance from
+  `AGENTS.md`. Parser trees are unchanged.
 
 ## [4.4.0] - 2026-11-22
 
