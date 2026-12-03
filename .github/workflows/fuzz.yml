@@ -3,7 +3,17 @@ name: Fuzz Parser
 on:
   push:
     branches: [main]
+    paths:
+      - grammar.js
+      - "src/**"
+      - package.json
+      - .github/workflows/fuzz.yml
   pull_request:
+    paths:
+      - grammar.js
+      - "src/**"
+      - package.json
+      - .github/workflows/fuzz.yml
   workflow_dispatch:
 
 jobs:
