@@ -1,6 +1,6 @@
 # ADR-0002: Serve Rust consumers and simplify CI and the oracle
 
-- Status: accepted (owner decision, 2026-12-02)
+- Status: accepted (owner decision, 2026-12-02); the untested binding templates of decision 3 were removed by ADR-0003
 - Date: 2026-12-02
 
 ## Context

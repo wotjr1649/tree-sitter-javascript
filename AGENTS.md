@@ -38,12 +38,12 @@ Consumers are Rust programs that depend on a release tag of this repository (ADR
   accepted (owner decisions, 2026-11-19 and 2026-11-22). Grammar restrictions such as `for (using x in o);` or
   `await using` in a non-async function are defects, not early errors (#26).
 - Hyphens after a dot in JSX member tag names (e.g. `<A.b-c/>`) are a non-goal and remain syntax errors.
-- The generate command and CMake default read the ABI from `ci/tree-sitter-abi.txt`. Binding runtime lower bounds
-  are in the binding manifests. Changing the ABI or a runtime lower bound requires owner approval and a major release.
-  CI tests the Rust binding only (`cargo test` on Linux, Windows and macOS); the Go, Node, Python, Swift and other
-  binding templates stay in the repository, untested by CI, because the consumers are Rust programs. The Rust
-  binding test sets the language on a parser and parses a small input. `Package.swift` declares the
-  `swift-tools-version` its SwiftTreeSitter dependency requires; change it only together with that dependency.
+- The generate command reads the ABI from `ci/tree-sitter-abi.txt`. The Rust binding's `tree-sitter` range in
+  `Cargo.toml` is its runtime lower bound. Changing the ABI or that lower bound requires owner approval and a major
+  release. Only the Rust binding exists (ADR-0003): the Go, Node, Python, Swift and C bindings and their build files
+  were removed because the consumers are Rust programs; do not add them back without owner approval. CI tests it with
+  `cargo test` on Linux, Windows and macOS; the Rust binding test sets the language on a parser and parses a small
+  input.
 - Keep the grammar name `javascript` and the C symbol `tree_sitter_javascript`.
 - Keep the v4.1.0 external-token names and order throughout 4.x because TypeScript vendors them,
   and make any change to either in a major release.

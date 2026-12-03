@@ -10,7 +10,7 @@ Two independent reference parsers say what a JavaScript/JSX source is; `cargo te
 | `verdicts.json` | The committed verdicts, produced by `run.mjs` |
 | `../tests/oracle.rs` | The replay, a Rust integration test run by `cargo test` (the `tree-sitter` crate), with its self-tests |
 
-TypeScript and TSX are not covered here.
+TypeScript and TSX are not covered here. The case-discovery tooling (`oracle/discover`, which needed the Go binding) was removed in [ADR-0003](../docs/decisions/ADR-0003-rust-only-bindings.md); it lives in the history (tag v4.4.0).
 
 ## Verdicts
 

@@ -11,7 +11,7 @@ This repository is an owner-maintained continuation of
 ([ADR-0001](docs/decisions/ADR-0001-continue-from-upstream.md)). It publishes no packages to npm, crates.io or PyPI;
 Rust programs depend on a release tag of this repository ([ADR-0002](docs/decisions/ADR-0002-rust-consumers-and-lean-ci.md)).
 
-The Go, Node, Python and Swift binding files stay as generated templates; CI tests only the Rust binding.
+Only the Rust binding is kept; the Go, Node, Python, Swift and C bindings and their build files were removed ([ADR-0003](docs/decisions/ADR-0003-rust-only-bindings.md)).
 
 This grammar intends to be a close approximation of the [ECMAScript](https://ecma-international.org/publications-and-standards/standards/ecma-262/)
 specification, with some extensions to support JSX syntax. We try to support the
