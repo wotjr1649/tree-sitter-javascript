@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Keep only the Rust binding ([ADR-0003](docs/decisions/ADR-0003-rust-only-bindings.md)). Removed the Go, C, Node,
+  Python and Swift bindings, their build files (`go.mod`, `go.sum`, `CMakeLists.txt`, `Makefile`, `Package.swift`,
+  `Package.resolved`, `binding.gyp`, `setup.py`, `pyproject.toml`) and the `oracle/discover` tool (in the history).
+  `package.json` keeps only the CLI pin, lint and playground scripts. Parser trees are unchanged.
 - Simplify CI for Rust consumers. CI now runs the generated-source check, `tree-sitter test`, `cargo test` on Linux,
   Windows and macOS, the examples parse, fuzz, lint and the node-types snapshot. Removed the Swift, Swift 5.9, Go,
   Node and Python binding test jobs and steps, the cross-platform tree dump and compare jobs, the parse-instruction

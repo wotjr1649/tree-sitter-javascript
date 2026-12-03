@@ -57,12 +57,6 @@ fn versions_agree() {
             "package-lock.json packages[\"\"]",
             str_of(&package_lock["packages"][""]["version"]),
         ),
-        (
-            "pyproject.toml",
-            after(&read("pyproject.toml"), "version = "),
-        ),
-        ("Makefile", after(&read("Makefile"), "VERSION := ")),
-        ("CMakeLists.txt", after(&read("CMakeLists.txt"), "VERSION ")),
         ("Cargo.lock", after(entry, "version = ")),
         ("src/parser.c metadata", parser_version),
     ];
