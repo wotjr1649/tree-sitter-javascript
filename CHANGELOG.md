@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Parse a function, method, arrow or static block body with a hidden `_function_body` rule, aliased to
+  `statement_block`, that has no trailing automatic semicolon. The scanner already returned `_leave_context` before
+  any automatic semicolon there, so every state after a body's `}` now shares one external lexing row, and an
+  incremental reparse reuses the zero-width `_leave_context` instead of lexing it again. Trees are unchanged (fresh
+  and incremental CSTs identical on the corpus, examples, highlight and tags tests, oracle cases and the npm, N-of-M
+  and local benchmark inputs). On the npm inputs a one-space edit lexes 4.6 % fewer tokens. `node.grammar_name()`
+  of these bodies is now `_function_body`. LR states decreased from 2,840 to 2,838.
+
 ## [4.5.0] - 2026-12-15
 
 ### Changed

@@ -431,6 +431,15 @@ module.exports = grammar({
       optional($._automatic_semicolon),
     ))),
 
+    // A function body is followed by _leave_context, which the scanner returns before ASI, so its block takes no
+    // trailing ASI. All states after a function body's '}' then share one external row, and a reparse can reuse the
+    // zero-width _leave_context instead of lexing it again.
+    _function_body: $ => prec.dynamic(2, seq(
+      '{',
+      repeat($.statement),
+      '}',
+    )),
+
     else_clause: $ => seq('else', $.statement),
 
     if_statement: $ => prec.right(seq(
@@ -920,7 +929,7 @@ module.exports = grammar({
         seq('async', 'function', field('name', optional($.identifier)), $._enter_await),
       ),
       $._call_signature,
-      field('body', $.statement_block),
+      field('body', alias($._function_body, $.statement_block)),
       $._leave_context,
     )),
 
@@ -930,7 +939,7 @@ module.exports = grammar({
         seq('async', 'function', field('name', $.identifier), $._enter_await),
       ),
       $._call_signature,
-      field('body', $.statement_block),
+      field('body', alias($._function_body, $.statement_block)),
       $._leave_context,
       optional($._automatic_semicolon),
     )),
@@ -941,7 +950,7 @@ module.exports = grammar({
         seq('async', 'function', '*', field('name', optional($.identifier)), $._enter_both),
       ),
       $._call_signature,
-      field('body', $.statement_block),
+      field('body', alias($._function_body, $.statement_block)),
       $._leave_context,
     )),
 
@@ -951,7 +960,7 @@ module.exports = grammar({
         seq('async', 'function', '*', field('name', $.identifier), $._enter_both),
       ),
       $._call_signature,
-      field('body', $.statement_block),
+      field('body', alias($._function_body, $.statement_block)),
       $._leave_context,
       optional($._automatic_semicolon),
     )),
@@ -963,7 +972,7 @@ module.exports = grammar({
       ),
       choice(
         seq(field('body', $.expression), $._leave_concise_body),
-        seq(field('body', $.statement_block), $._leave_context),
+        seq(field('body', alias($._function_body, $.statement_block)), $._leave_context),
       ),
       optional($._arrow_function_end),
     ),
@@ -1416,7 +1425,7 @@ module.exports = grammar({
       'static',
       optional($._automatic_semicolon),
       $._enter_static_block,
-      field('body', $.statement_block),
+      field('body', alias($._function_body, $.statement_block)),
       $._leave_context,
     ),
 
@@ -1447,7 +1456,7 @@ module.exports = grammar({
           field('parameters', $.formal_parameters),
         ),
       ),
-      field('body', $.statement_block),
+      field('body', alias($._function_body, $.statement_block)),
       $._leave_context,
     ),
 
