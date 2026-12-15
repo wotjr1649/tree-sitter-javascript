@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.5.0] - 2026-12-15
+
 ### Changed
 
 - Keep only the Rust binding ([ADR-0003](docs/decisions/ADR-0003-rust-only-bindings.md)). Removed the Go, C, Node,
@@ -1078,6 +1080,7 @@ Not fixed in 2.0.0; tracked as GitHub Issues where a number is given:
   build as `cp310-abi3`, and `make install` leaves the pkg-config description empty and prefixes absolute paths
   ([#22](https://github.com/wotjr1649/tree-sitter-javascript/issues/22)).
 
+[4.5.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.4.0...v4.5.0
 [4.4.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.3.0...v4.4.0
 [4.3.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.2.0...v4.3.0
 [4.2.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.1.0...v4.2.0
