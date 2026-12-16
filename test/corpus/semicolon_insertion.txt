@@ -694,3 +694,55 @@ class C {
         (comment)
         parameters: (formal_parameters)
         body: (statement_block)))))
+
+============================================
+Block arrow class field before a member named in
+============================================
+
+class C {
+  f = () => {}
+  in = 1
+  g = async () => {}
+  in() {}
+  h = () => {}
+  instanceof = 2
+  x
+  in = 3
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (field_definition
+        (property_identifier)
+        (arrow_function
+          (formal_parameters)
+          (statement_block)))
+      (field_definition
+        (property_identifier)
+        (number))
+      (field_definition
+        (property_identifier)
+        (arrow_function
+          (formal_parameters)
+          (statement_block)))
+      (method_definition
+        (property_identifier)
+        (formal_parameters)
+        (statement_block))
+      (field_definition
+        (property_identifier)
+        (arrow_function
+          (formal_parameters)
+          (statement_block)))
+      (field_definition
+        (property_identifier)
+        (number))
+      (field_definition
+        (property_identifier))
+      (field_definition
+        (property_identifier)
+        (number)))))

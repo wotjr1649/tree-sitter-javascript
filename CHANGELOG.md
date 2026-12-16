@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A class field ends at a line break before a member named `in` or `instanceof` when its initializer is a
+  block-bodied arrow function or when it has no initializer: `class A { f = () => {}⏎in = 1; }`, `… ⏎in() {} }`,
+  `… ⏎instanceof = 1; }`, the same after an async arrow or a line comment, and `class C { x⏎in = 1 }` gave `ERROR`;
+  `@babel/parser` 8.1.2 and `oxc-parser` 0.159.0 accept them all. `x = () => {}⏎in y;`, which both tools reject
+  (`Unexpected token` at byte 13), was a `binary_expression` and is now an error. A block-bodied arrow is no binary
+  operand, but `ends_before_next_token` in `src/scanner.c` ended an arrow before a line-broken `` ` `` or `[` only, and
+  `semicolon_before_next_token` never inserted a semicolon before `in` or `instanceof`, even where `_binding_end` is
+  valid (a finished field, whose expression cannot continue). The scanner now ends the arrow before `i` as well and
+  inserts the semicolon before these operators where `_binding_end` is valid and `_keyword_continues` is not
+  (`class C { get⏎in() {} }` stays a getter). Concise bodies (`() => 1⏎in x`), function expressions and
+  `for (var x⏎in y);` are unchanged. Oracle cases `field-arrow-in/*`, corpus test "Block arrow class field before a
+  member named in". The full CSTs of 3,820 inputs (corpus, oracle cases, examples, highlight and tags fixtures) were
+  compared with `main`: only the 8 new inputs change. LR state and symbol counts are unchanged (2,838 and 315, external
+  tokens 36; `parser.c` is byte-identical), and no external token is added or reordered. Incremental reparses after
+  99 single edits near the new decisions match fresh parses. Release class MINOR (error-to-ok fixes, accepted invalid
+  input becoming an error). The performance rule in `AGENTS.md` does not apply: this is a defect fix. The same gap in
+  wotjr1649/tree-sitter-typescript (its own `common/scanner.h`) is fixed separately there.
+
 ## [4.7.0] - 2026-12-17
 
 ### Changed
