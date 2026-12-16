@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The pinned tree-sitter CLI (`devDependencies.tree-sitter-cli`) moves from 0.27.2 to 0.27.3 and `src/` is
+  regenerated. The only generated-code difference is the `src/tree_sitter/array.h` template (fixed-width integer types
+  and an overflow-safe `_compare_int`); `parser.c`, `grammar.json` and `node-types.json` are byte-identical. The full CSTs
+  of 3,807 inputs (corpus, highlight fixtures, examples, oracle cases) are identical. Patch class (CLI-pin move with
+  identical trees; no version changes) (#97).
+
 ## [4.6.0] - 2026-12-16
 
 ### Changed
