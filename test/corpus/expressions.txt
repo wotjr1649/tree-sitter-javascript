@@ -618,7 +618,7 @@ Objects with method definitions
 Objects with reserved words for keys
 ============================================
 
-{
+({
   finally() {},
   catch() {},
   get: function () {},
@@ -626,40 +626,41 @@ Objects with reserved words for keys
   static: true,
   async: true,
   await: true,
-};
+});
 
 ---
 
 (program
   (expression_statement
-    (object
-      (method_definition
-        (property_identifier)
-        (formal_parameters)
-        (statement_block))
-      (method_definition
-        (property_identifier)
-        (formal_parameters)
-        (statement_block))
-      (pair
-        (property_identifier)
-        (function_expression
+    (parenthesized_expression
+      (object
+        (method_definition
+          (property_identifier)
           (formal_parameters)
-          (statement_block)))
-      (pair
-        (property_identifier)
-        (function_expression
+          (statement_block))
+        (method_definition
+          (property_identifier)
           (formal_parameters)
-          (statement_block)))
-      (pair
-        (property_identifier)
-        (true))
-      (pair
-        (property_identifier)
-        (true))
-      (pair
-        (property_identifier)
-        (true)))))
+          (statement_block))
+        (pair
+          (property_identifier)
+          (function_expression
+            (formal_parameters)
+            (statement_block)))
+        (pair
+          (property_identifier)
+          (function_expression
+            (formal_parameters)
+            (statement_block)))
+        (pair
+          (property_identifier)
+          (true))
+        (pair
+          (property_identifier)
+          (true))
+        (pair
+          (property_identifier)
+          (true))))))
 
 ============================================
 Classes

@@ -9023,10 +9023,6 @@
     ],
     [
       "primary_expression",
-      "_property_name"
-    ],
-    [
-      "primary_expression",
       "await_expression"
     ],
     [
@@ -9046,10 +9042,6 @@
     [
       "primary_expression",
       "method_definition"
-    ],
-    [
-      "primary_expression",
-      "_ordinary_method_name"
     ],
     [
       "primary_expression",
@@ -9321,6 +9313,26 @@
       {
         "type": "SYMBOL",
         "name": "_for_using_declaration"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "primary_expression"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_ordinary_method_name"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "primary_expression"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_property_name"
       }
     ]
   ],

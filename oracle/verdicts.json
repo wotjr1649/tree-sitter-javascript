@@ -33,7 +33,7 @@
    }
   },
   "cases_file": "cases.jsonl",
-  "cases_sha256": "4d398713f332d33fff4493da57c0f039f97cd80f4931cf0cb749605f0d96e22c",
+  "cases_sha256": "90989495db3e8eda2d885a73ec3f7f15dac26cbae1946fa97c328978111eabc2",
   "runner": "run.mjs",
   "runner_sha256": "1b5426fb0947aea67d3162e79bfdb1b30eff9eee1eba1661b46d2a27de3fd289"
  },
@@ -47732,6 +47732,96 @@
     "class": "accept",
     "errors": [],
     "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-method/arrow-body",
+   "sha256": "6bceac3c165987131a32935fe897b4b6ec31aaa9e08d92186b1792e34198cf79",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:14)",
+      "at": 14
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 11
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 11
+     }
+    ]
+   }
+  },
+  {
+   "id": "block-method/statement-block",
+   "sha256": "777e23035db658322192c784a44be236fa199165dd22a7ae23d6fe2c02176e68",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:8)",
+      "at": 8
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 5
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "block-method/reserved-names",
+   "sha256": "39816b0bf11bc2c6a583f31c47cc9bcb2dbcd6f8d7d0d045e8b85be40067a96e",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:2)",
+      "at": 2
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token",
+      "at": 2
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Unexpected token",
+      "at": 2
+     }
+    ]
    }
   }
  ]

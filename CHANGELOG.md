@@ -15,6 +15,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   of 3,807 inputs (corpus, highlight fixtures, examples, oracle cases) are identical. Patch class (CLI-pin move with
   identical trees; no version changes) (#97).
 
+### Fixed
+
+- Reject object-method syntax in a block position. A `{` at the start of a statement or an arrow body followed by
+  `name(` was kept open both as a block and as an object literal, so `{ m() {}, n() {} }` and
+  `() => { m() {}, n() {} }` parsed as an object with method definitions. `@babel/parser` and `oxc-parser` both
+  reject these inputs (oracle cases `block-method/*`). Two precedences, `[primary_expression, _ordinary_method_name]`
+  and `[primary_expression, _property_name]`, replace the two conflicts that kept the method reading alive. The
+  CSTs of valid inputs are unchanged: of 3,809 inputs (corpus, oracle cases, examples, highlight and tags fixtures)
+  only the corpus test "Objects with reserved words for keys" changes; its input was invalid at statement start and
+  is now wrapped in parentheses. Without the second GLR version an incremental reparse no longer re-lexes the block
+  (#43 in wotjr1649/tree-sitter-typescript). LR state and symbol counts are unchanged.
+
 ## [4.6.0] - 2026-12-16
 
 ### Changed

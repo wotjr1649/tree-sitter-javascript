@@ -160,17 +160,18 @@ module.exports = grammar({
     // Unlike `let [`, `using [` starts an expression: a using declaration binds identifiers only.
     [$.primary_expression, $.using_declaration],
     [$.primary_expression, $._for_using_declaration],
+    // `{ name(` at statement start reads `name` as an expression, so the block is not kept open as an object method.
+    [$.primary_expression, $._ordinary_method_name],
+    [$.primary_expression, $._property_name],
   ],
 
   conflicts: $ => [
     [$.primary_expression, $._nonordinary_method_head],
-    [$.primary_expression, $._property_name],
     [$.primary_expression, $.await_expression],
     [$.primary_expression, $.await_expression, $._property_name],
     [$.primary_expression, $.arrow_function],
     [$.primary_expression, $.arrow_function, $._property_name],
     [$.primary_expression, $.method_definition],
-    [$.primary_expression, $._ordinary_method_name],
     [$.primary_expression, $.rest_pattern],
     [$.primary_expression, $.pattern],
     [$.primary_expression, $._for_header],
