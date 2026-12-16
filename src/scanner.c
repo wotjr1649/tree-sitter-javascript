@@ -437,9 +437,10 @@ static bool semicolon_before_next_token(TSLexer *lexer, const bool *valid_symbol
             return lexer->lookahead != '=';
 
         // Don't insert a semicolon before `in` or `instanceof`, but do insert one
-        // before an identifier.
+        // before an identifier. A finished field cannot take them as operators: they name the next member.
         case 'i':
-            return !starts_in_operator(lexer, true);
+            return !starts_in_operator(lexer, true) ||
+                   (valid_symbols[BINDING_END] && !valid_symbols[KEYWORD_CONTINUES] && !defer_binding);
 
         default:
             break;
@@ -452,7 +453,9 @@ static bool ends_before_next_token(TSLexer *lexer, const bool *valid_symbols, AS
     if (next == ASI_SLASH) return valid_symbols[ARROW_FUNCTION_END];
     if (next != ASI_NEXT_TOKEN) return false;
     int32_t c = lexer->lookahead;
-    return (valid_symbols[ARROW_FUNCTION_END] && (c == '`' || c == '[' || (leaving_expression && c == '*'))) ||
+    // A block-bodied arrow is no binary operand, so `in` or `instanceof` on the next line starts a new member.
+    return (valid_symbols[ARROW_FUNCTION_END] &&
+            (c == '`' || c == '[' || c == 'i' || (leaving_expression && c == '*'))) ||
            (valid_symbols[POSTFIX_UPDATE_END] && c == '`');
 }
 
