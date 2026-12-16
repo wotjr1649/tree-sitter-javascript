@@ -3062,3 +3062,6 @@
 {"id":"finalasi2/field-getter-after","sha256":"1af6751343afb98cd100f8166bc990009688d2818eaf9b12ed8c3f92346fc71c","source":"class C { x = y => {}\n get a(){} }","sourceType":"module","expect":["10-21:field_definition","14-21:arrow_function","23-32:method_definition"]}
 {"id":"finalasi2/field-static-after","sha256":"1ac06c49f4df57dbf190bfdd49d61af0dc99e23ceab82b2ea7ace65d068e8a04","source":"class C { x = y => {}\n static [a](){} }","sourceType":"module","expect":["10-21:field_definition","14-21:arrow_function","23-37:method_definition","30-33:computed_property_name"]}
 {"id":"finalasi2/block-array-statement","sha256":"82f45dc5f5fb8a4e7b217ced80b58a9a265e82d41382bf9a21635c79638fabdc","source":"y => {}\n[a]()","sourceType":"module","expect":["0-7:arrow_function","8-13:call_expression"]}
+{"id":"block-method/arrow-body","sha256":"6bceac3c165987131a32935fe897b4b6ec31aaa9e08d92186b1792e34198cf79","source":"() => { m() {}, n() {} }","sourceType":"module","errorAt":12}
+{"id":"block-method/statement-block","sha256":"777e23035db658322192c784a44be236fa199165dd22a7ae23d6fe2c02176e68","source":"{ m() {}, n() {} }","sourceType":"module","errorAt":6}
+{"id":"block-method/reserved-names","sha256":"39816b0bf11bc2c6a583f31c47cc9bcb2dbcd6f8d7d0d045e8b85be40067a96e","source":"{ finally() {}, catch() {} };","sourceType":"module","errorAt":2}
