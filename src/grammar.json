@@ -1533,6 +1533,30 @@
         }
       }
     },
+    "_function_body": {
+      "type": "PREC_DYNAMIC",
+      "value": 2,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "{"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "statement"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "}"
+          }
+        ]
+      }
+    },
     "else_clause": {
       "type": "SEQ",
       "members": [
@@ -4367,8 +4391,13 @@
             "type": "FIELD",
             "name": "body",
             "content": {
-              "type": "SYMBOL",
-              "name": "statement_block"
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_function_body"
+              },
+              "named": true,
+              "value": "statement_block"
             }
           },
           {
@@ -4443,8 +4472,13 @@
             "type": "FIELD",
             "name": "body",
             "content": {
-              "type": "SYMBOL",
-              "name": "statement_block"
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_function_body"
+              },
+              "named": true,
+              "value": "statement_block"
             }
           },
           {
@@ -4555,8 +4589,13 @@
             "type": "FIELD",
             "name": "body",
             "content": {
-              "type": "SYMBOL",
-              "name": "statement_block"
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_function_body"
+              },
+              "named": true,
+              "value": "statement_block"
             }
           },
           {
@@ -4639,8 +4678,13 @@
             "type": "FIELD",
             "name": "body",
             "content": {
-              "type": "SYMBOL",
-              "name": "statement_block"
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_function_body"
+              },
+              "named": true,
+              "value": "statement_block"
             }
           },
           {
@@ -4753,8 +4797,13 @@
                   "type": "FIELD",
                   "name": "body",
                   "content": {
-                    "type": "SYMBOL",
-                    "name": "statement_block"
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_function_body"
+                    },
+                    "named": true,
+                    "value": "statement_block"
                   }
                 },
                 {
@@ -8204,8 +8253,13 @@
           "type": "FIELD",
           "name": "body",
           "content": {
-            "type": "SYMBOL",
-            "name": "statement_block"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_function_body"
+            },
+            "named": true,
+            "value": "statement_block"
           }
         },
         {
@@ -8365,8 +8419,13 @@
           "type": "FIELD",
           "name": "body",
           "content": {
-            "type": "SYMBOL",
-            "name": "statement_block"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_function_body"
+            },
+            "named": true,
+            "value": "statement_block"
           }
         },
         {
