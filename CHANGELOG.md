@@ -7,6 +7,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Compared with v4.8.0, this major release changes concrete syntax trees (CSTs) for some JavaScript inputs that parsed
+cleanly in v4.8.0 and are accepted by both reference parsers, `@babel/parser` 8.1.2 and `oxc-parser` 0.159.0, as
+pinned in `oracle/`. Only `src/scanner.c` changes: `parser.c`, `node-types.json`, the grammar name, the C entry point,
+ABI 15 and the external token names and order are unchanged (2,838 LR states, 315 symbols, 36 external tokens). In the
+examples below, `⏎` denotes a line feed.
+
+The full CSTs of 3,849 inputs (corpus, oracle cases, examples, highlight and tags fixtures) were compared with v4.8.0.
+No input that existed before changes; the 29 changed inputs are the new oracle cases and corpus tests. The shapes below
+are therefore rare in practice. Incremental reparses after single edits near the changed decisions match fresh parses.
+
+### Changed
+
+- BREAKING: a block-bodied arrow function ends before a line-broken `(`, `+` or `-`, because it is no operand of a
+  call or a binary operator. In `x = () => {}⏎(a);` the arrow was the `function` of a `call_expression`
+  (`[4, 16)`); now `x = () => {}` is one `expression_statement` (`[0, 12)`) and `(a);` another, holding a
+  `parenthesized_expression`. In `x = () => {}⏎+ 1;` and `… ⏎- 1;` the arrow was the `left` of a
+  `binary_expression`; now the next line is an `expression_statement` holding a `unary_expression`. This applies
+  wherever the arrow ends an assignment, variable declarator, `return`, `export default`, conditional branch or another
+  arrow's body. Migration: a query that matched `(call_expression function: (arrow_function body: (statement_block)))`
+  or `(binary_expression left: (arrow_function body: (statement_block)))` across a line break finds the arrow and the
+  next statement as siblings instead. Expression-bodied arrows (`() => a⏎(b)`), function and class expressions, the
+  same-line forms and arrows inside arguments are unchanged. `ends_before_next_token` adds `(`, `+`, `.` and `?`
+  to the tokens that end an arrow when `_arrow_function_end` is valid, and also ends it before a `-` or `<` that the
+  HTML-comment trivia scan has already consumed. Oracle cases `block-arrow-newline/*`, corpus test "A block-bodied
+  arrow ends before a line-broken call, sign or JSX element".
+- BREAKING: `async` followed by a line break in a class body is a field, so `in` or `instanceof` on the next line
+  starts the next member. `class C { async⏎in() {} }` gave one async `method_definition` named `in` (`[10, 23)`);
+  it now gives a `field_definition` (`async`, `[10, 15)`) and a `method_definition` (`in() {}`, `[16, 23)`). The
+  same holds for `instanceof` and after `static`. Migration: a walker that read such a member as an async method
+  named `in` sees a field `async` followed by a synchronous method. The scanner's async-field check ends the member
+  before `i` as it already did before `*` and `[`. Oracle cases `async-newline-member/*`, corpus test "A line
+  break after async in a class body ends the member before in or instanceof".
+
+### Fixed
+
+- A JSX element or fragment on the line after a block-bodied arrow starts a new statement: `x = () => {}⏎<div/>;`
+  and `x = () => {}⏎<>a</>;` gave `ERROR` (both tools accept them), because the `<` was read as a comparison after
+  the arrow. `x = () => {}⏎(a) => b;` and `class C { async⏎in = 1 }`, `… ⏎instanceof = 1 }` and
+  `class C { async⏎in }` gave `ERROR` and now parse.
+- A line-broken `<`, `.`, `?.` or `?` after a block-bodied arrow, which both tools reject, gave a binary, member or
+  conditional expression and is now an error (`x = () => {}⏎.a;`, also as a class field initializer).
+- For tree-sitter-typescript: these are scanner changes only; `grammar.js` and `queries/`, which it vendors, are
+  unchanged. Its own `common/scanner.h` needs the same fixes separately.
+
 ## [4.8.0] - 2026-12-17
 
 ### Fixed

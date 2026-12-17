@@ -450,12 +450,14 @@ static bool semicolon_before_next_token(TSLexer *lexer, const bool *valid_symbol
 }
 
 static bool ends_before_next_token(TSLexer *lexer, const bool *valid_symbols, ASILookahead next, bool leaving_expression) {
-    if (next == ASI_SLASH) return valid_symbols[ARROW_FUNCTION_END];
+    // The trivia scan has already consumed a '-' or '<' that starts no HTML-like comment.
+    if (next == ASI_SLASH || next == ASI_MINUS || next == ASI_LESS_THAN) return valid_symbols[ARROW_FUNCTION_END];
     if (next != ASI_NEXT_TOKEN) return false;
     int32_t c = lexer->lookahead;
-    // A block-bodied arrow is no binary operand, so `in` or `instanceof` on the next line starts a new member.
-    return (valid_symbols[ARROW_FUNCTION_END] &&
-            (c == '`' || c == '[' || c == 'i' || (leaving_expression && c == '*'))) ||
+    // A block-bodied arrow is no operand of a call or a binary operator, so one of these on the next line starts a
+    // new statement or member.
+    return (valid_symbols[ARROW_FUNCTION_END] && (c == '`' || c == '[' || c == 'i' || c == '(' || c == '+' || c == '.' ||
+                                                  c == '?' || (leaving_expression && c == '*'))) ||
            (valid_symbols[POSTFIX_UPDATE_END] && c == '`');
 }
 
@@ -598,7 +600,9 @@ static bool scan_automatic_semicolon(Scanner *scanner, TSLexer *lexer, const boo
     bool saved_declaration = scanner->pending_token == DECLARATION_PENDING;
     bool declaration_end = valid_symbols[DECLARATION_END] || saved_declaration;
     bool defer_binding = trivia.non_cr_break_after_comment && (trivia.leading_non_cr_break || trivia.can_defer_binding);
-    if (async_field && next == ASI_NEXT_TOKEN && (lexer->lookahead == '*' || lexer->lookahead == '[')) {
+    // No async modifier precedes a line break, so the next line starts a member, even one named in.
+    if (async_field && next == ASI_NEXT_TOKEN &&
+        (lexer->lookahead == '*' || lexer->lookahead == '[' || lexer->lookahead == 'i')) {
         return true;
     }
     // Mark before any comments are shifted so they keep their original parent after reduction.

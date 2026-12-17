@@ -33,7 +33,7 @@
    }
   },
   "cases_file": "cases.jsonl",
-  "cases_sha256": "43c16b6853d90127b8a4346c7eb84585c9bf08f18bd4442712b98d1afe73318b",
+  "cases_sha256": "4a699a162fab66b442d622ced4f752203f0f34290c95b7fd3ea44c28f7b42b77",
   "runner": "run.mjs",
   "runner_sha256": "1b5426fb0947aea67d3162e79bfdb1b30eff9eee1eba1661b46d2a27de3fd289"
  },
@@ -47932,6 +47932,516 @@
   {
    "id": "field-arrow-in/line-comment-field-named-in",
    "sha256": "e064bc610439a85f771239f382c3419dec8f11e991adb2e45fea871fbd966f61",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/plus",
+   "sha256": "10b84a016de4a4c86aebcd757e6616e78d91b8d66d2ff1055f66238b2ed9bbb0",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/minus",
+   "sha256": "1b484bc9a8e122fd2cdc2a183f792aca2ed6cb572c2c17b4f516f9ca02439fa4",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/call",
+   "sha256": "af05cea9b2e63fcda87dc61583c924acf7c68ffe8e9ef322595a54bd8c55e1f4",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/async-call",
+   "sha256": "0e098ddfa3444087bb5cd64d91ac944c5808bb46743183a8b238a8ca643d0c85",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/const-call",
+   "sha256": "825e2258c9f54adfb3a1e4cf21753a896ba7cbad02ad0768a6dc2cfa74c51be7",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/export-default",
+   "sha256": "b33527508db5e104987e36cbcf9353b6b448a48299448c3a2a754ba3ab591ad1",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/nested-arrow",
+   "sha256": "077221e763c5ffeb5453e1956be8e81cac8effdfe531b810a255f2bce9362fbc",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/return",
+   "sha256": "3302ff6fa406fbb9f9860a4f0c0a174aa8d1c992f101017a83a37a542d948983",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/line-comment",
+   "sha256": "4677c1ca0630185fad07eebe11770a5eb6f67e66dcffe40a9defe6d80870b050",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/block-comment",
+   "sha256": "b149b89abe8f3f1ee7dbae46c23f0f8d6e5d2377ccd2654f6a1514f89427402a",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/ternary-branch",
+   "sha256": "b54ff62372e54027d87aec1311757a4ea5d0addc5b7f1b04ff058b1b43a8fa8f",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/arrow-statement",
+   "sha256": "1b5c602bf0bd3f8bdcc03585c5b41d2a9479e446122c9a672ff439ff2b6dda6f",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/jsx",
+   "sha256": "e52c04181a5892a83e19e458ebafe35b7d3e0d4c971681ff283fd7c8493610d7",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/jsx-fragment",
+   "sha256": "bb2fade6bda942b4bbb4b940ab0c0534393984e5c627039937ad574761d1f3fa",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "block-arrow-newline/less-than",
+   "sha256": "383f6b32cb40a8c04ad3129bd9599ca431c59d4a5a8f072316d374f4ff76905d",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (2:3)",
+      "at": 16
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token",
+      "at": 16
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Unexpected token",
+      "at": 16
+     }
+    ]
+   }
+  },
+  {
+   "id": "block-arrow-newline/member",
+   "sha256": "402f62df009279f40ead8921aefcda190e81e54a16551d149580edbc510d1350",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (2:0)",
+      "at": 13
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token",
+      "at": 13
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Unexpected token",
+      "at": 13
+     }
+    ]
+   }
+  },
+  {
+   "id": "block-arrow-newline/optional-chain",
+   "sha256": "1a086d046f05cf0ca79d86fbbddc9436aa8303086dc19eeafdfc47c2ab8c3386",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (2:0)",
+      "at": 13
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token",
+      "at": 13
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Unexpected token",
+      "at": 13
+     }
+    ]
+   }
+  },
+  {
+   "id": "block-arrow-newline/conditional",
+   "sha256": "598af3c761122d67b350a1687ad64d404712d5c2d8ae503a8ae0591035f2d081",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (2:0)",
+      "at": 13
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token",
+      "at": 13
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Unexpected token",
+      "at": 13
+     }
+    ]
+   }
+  },
+  {
+   "id": "block-arrow-newline/nested-conditional",
+   "sha256": "754035c47854c0a99294f524064cc09af28a9e6b19302480eba655c949194a13",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (2:0)",
+      "at": 18
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token",
+      "at": 18
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Unexpected token",
+      "at": 18
+     }
+    ]
+   }
+  },
+  {
+   "id": "block-arrow-newline/field-plus",
+   "sha256": "7abbd17f2f239057fad9577c7761aaea45ba7e1c87334dfedb31e9ecd6c822ca",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (2:0)",
+      "at": 23
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token",
+      "at": 23
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Unexpected token",
+      "at": 23
+     }
+    ]
+   }
+  },
+  {
+   "id": "block-arrow-newline/field-member",
+   "sha256": "27fcf04b081e4c0501faa3509b8999f2646c7b83165f73103d516d6317ba810a",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (2:0)",
+      "at": 23
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token",
+      "at": 23
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Unexpected token",
+      "at": 23
+     }
+    ]
+   }
+  },
+  {
+   "id": "async-newline-member/field",
+   "sha256": "de494ae1bc583ef63e0577446d6fa8441eaf900b7f4d6f80452007359146983d",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "async-newline-member/method",
+   "sha256": "e999a3a684c7f78106a71767b3334a0fbe2d0fd88095faa59ca66e2002851c59",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "async-newline-member/instanceof-field",
+   "sha256": "4554224beb92c46ef31836b202f7f3ab716b93f8cc37134e223191c4cb3e795c",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "async-newline-member/instanceof-method",
+   "sha256": "d32b0cf9738a09aeb3d5bb50efb11fa5b4d09d952475253a650bb2ead9174aa5",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "async-newline-member/static-method",
+   "sha256": "96a3366b4d29436a864e594631454d7f07a16f1831bb7e90ca55ae38557d6bb2",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "async-newline-member/bare",
+   "sha256": "3e106ac8eef22efc333ec07d4bbd0a2aac6e618ec7e1c62d99cf1146479c649d",
    "sourceType": "module",
    "verdict": "accept",
    "babel": {
