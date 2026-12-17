@@ -78,6 +78,15 @@ module.exports = grammar({
     // A line break before using can also end a Script statement.
     $._await_using_asi,
     $._context_await,
+    // A block-bodied arrow is no operand: these replace the enter and leave tokens of an arrow whose body starts with
+    // '{', and the leave token is returned only before a line break or a token that can follow an assignment
+    // expression.
+    $._leave_arrow_body,
+    $._enter_arrow_block,
+    $._enter_async_arrow_block,
+    // Never valid: returned instead of _leave_arrow_body before an operator, so the error is an ERROR node and not
+    // a missing zero-width token.
+    $._arrow_body_operand,
   ],
 
   extras: $ => [
@@ -968,12 +977,14 @@ module.exports = grammar({
 
     arrow_function: $ => seq(
       choice(
-        seq($._arrow_parameters, '=>', $._enter_plain_expression),
-        seq('async', choice($._arrow_parameters, field('parameter', alias('of', $.identifier))), '=>', $._enter_async_arrow),
-      ),
-      choice(
-        seq(field('body', $.expression), $._leave_concise_body),
-        seq(field('body', alias($._function_body, $.statement_block)), $._leave_context),
+        seq($._arrow_parameters, '=>', choice(
+          seq($._enter_plain_expression, field('body', $.expression), $._leave_concise_body),
+          seq($._enter_arrow_block, field('body', alias($._function_body, $.statement_block)), $._leave_arrow_body),
+        )),
+        seq('async', choice($._arrow_parameters, field('parameter', alias('of', $.identifier))), '=>', choice(
+          seq($._enter_async_arrow, field('body', $.expression), $._leave_concise_body),
+          seq($._enter_async_arrow_block, field('body', alias($._function_body, $.statement_block)), $._leave_arrow_body),
+        )),
       ),
       optional($._arrow_function_end),
     ),
