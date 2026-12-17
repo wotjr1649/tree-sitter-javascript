@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-17
+
 Compared with v4.8.0, this major release changes concrete syntax trees (CSTs) for some JavaScript inputs that parsed
 cleanly in v4.8.0 and are accepted by both reference parsers, `@babel/parser` 8.1.2 and `oxc-parser` 0.159.0, as
 pinned in `oracle/`. Only `src/scanner.c` changes: `parser.c`, `node-types.json`, the grammar name, the C entry point,
@@ -1180,6 +1182,7 @@ Not fixed in 2.0.0; tracked as GitHub Issues where a number is given:
   build as `cp310-abi3`, and `make install` leaves the pkg-config description empty and prefixes absolute paths
   ([#22](https://github.com/wotjr1649/tree-sitter-javascript/issues/22)).
 
+[5.0.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.8.0...v5.0.0
 [4.8.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.7.0...v4.8.0
 [4.7.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.6.0...v4.7.0
 [4.6.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.5.0...v4.6.0

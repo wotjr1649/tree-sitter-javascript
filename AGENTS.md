@@ -48,7 +48,7 @@ Consumers are Rust programs that depend on a release tag of this repository (ADR
   `cargo test` on Linux, Windows and macOS; the Rust binding test sets the language on a parser and parses a small
   input.
 - Keep the grammar name `javascript` and the C symbol `tree_sitter_javascript`.
-- Keep the v4.1.0 external-token names and order throughout 4.x because TypeScript vendors them,
+- Keep the v4.1.0 external-token names and order throughout 4.x and 5.x because TypeScript vendors them,
   and make any change to either in a major release.
 - CI keeps the generated-source check, `tree-sitter test`, `cargo test` (the binding test, the oracle replay in
   `tests/oracle.rs` and the version, ABI and name agreement in `tests/manifests.rs`), the examples parse, fuzz, lint

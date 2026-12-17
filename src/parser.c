@@ -130802,8 +130802,8 @@ TS_PUBLIC const TSLanguage *tree_sitter_javascript(void) {
     .reserved_words = &ts_reserved_words[0][0],
     .max_reserved_word_set_size = 35,
     .metadata = {
-      .major_version = 4,
-      .minor_version = 8,
+      .major_version = 5,
+      .minor_version = 0,
       .patch_version = 0,
     },
   };
