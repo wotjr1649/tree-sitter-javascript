@@ -600,7 +600,9 @@ static bool scan_automatic_semicolon(Scanner *scanner, TSLexer *lexer, const boo
     bool saved_declaration = scanner->pending_token == DECLARATION_PENDING;
     bool declaration_end = valid_symbols[DECLARATION_END] || saved_declaration;
     bool defer_binding = trivia.non_cr_break_after_comment && (trivia.leading_non_cr_break || trivia.can_defer_binding);
-    if (async_field && next == ASI_NEXT_TOKEN && (lexer->lookahead == '*' || lexer->lookahead == '[')) {
+    // No async modifier precedes a line break, so the next line starts a member, even one named in.
+    if (async_field && next == ASI_NEXT_TOKEN &&
+        (lexer->lookahead == '*' || lexer->lookahead == '[' || lexer->lookahead == 'i')) {
         return true;
     }
     // Mark before any comments are shifted so they keep their original parent after reduction.

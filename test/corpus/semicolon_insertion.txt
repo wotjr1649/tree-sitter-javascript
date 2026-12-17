@@ -810,3 +810,37 @@ y = () => {}
   (expression_statement
     (jsx_self_closing_element
       name: (identifier))))
+
+==========================================================
+A line break after async in a class body ends the member before in or instanceof
+==========================================================
+
+class C {
+  async
+  in = 1
+  async
+  instanceof() {}
+  async in() {}
+}
+
+---
+
+(program
+  (class_declaration
+    name: (identifier)
+    body: (class_body
+      member: (field_definition
+        property: (property_identifier))
+      member: (field_definition
+        property: (property_identifier)
+        value: (number))
+      member: (field_definition
+        property: (property_identifier))
+      member: (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters)
+        body: (statement_block))
+      member: (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters)
+        body: (statement_block)))))

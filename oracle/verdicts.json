@@ -33,7 +33,7 @@
    }
   },
   "cases_file": "cases.jsonl",
-  "cases_sha256": "0a1bb32d6a1252788672d0af6e2a14c60f374ff6458a5eed3ab066921880a0ff",
+  "cases_sha256": "4a699a162fab66b442d622ced4f752203f0f34290c95b7fd3ea44c28f7b42b77",
   "runner": "run.mjs",
   "runner_sha256": "1b5426fb0947aea67d3162e79bfdb1b30eff9eee1eba1661b46d2a27de3fd289"
  },
@@ -48362,6 +48362,96 @@
       "at": 23
      }
     ]
+   }
+  },
+  {
+   "id": "async-newline-member/field",
+   "sha256": "de494ae1bc583ef63e0577446d6fa8441eaf900b7f4d6f80452007359146983d",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "async-newline-member/method",
+   "sha256": "e999a3a684c7f78106a71767b3334a0fbe2d0fd88095faa59ca66e2002851c59",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "async-newline-member/instanceof-field",
+   "sha256": "4554224beb92c46ef31836b202f7f3ab716b93f8cc37134e223191c4cb3e795c",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "async-newline-member/instanceof-method",
+   "sha256": "d32b0cf9738a09aeb3d5bb50efb11fa5b4d09d952475253a650bb2ead9174aa5",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "async-newline-member/static-method",
+   "sha256": "96a3366b4d29436a864e594631454d7f07a16f1831bb7e90ca55ae38557d6bb2",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "async-newline-member/bare",
+   "sha256": "3e106ac8eef22efc333ec07d4bbd0a2aac6e618ec7e1c62d99cf1146479c649d",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
    }
   }
  ]
