@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Error recovery after a block-bodied arrow used as an operand on its line no longer runs into the next line (#106).
+  For `const e = () => {}()⏎let y = 2;` v6.0.0 put `() => {}()⏎let` in an `ERROR` and made `y = 2` the initializer
+  of `e`; the declaration of `e` now ends at the line break, the `ERROR` keeps to the first line, as with a
+  semicolon, and `let y = 2;` is its own `lexical_declaration`. The same holds for an assignment, a class field, a
+  following expression statement and a comment before the line break. Inputs without this error keep their trees:
+  the full CSTs of the 3,133 oracle cases and of the 1,026 JavaScript files of the examples and the installed
+  development dependencies are unchanged.
+- Known limits: recovery still runs into the next line after a block comment that holds the line break
+  (`() => {}() /*⏎*/ let y = 2;`), and in `export default () => {}()⏎let y = 2;` the declaration becomes the one
+  of the export.
+
 ## [6.0.0] - 2026-12-17
 
 This major release adds external tokens, which wotjr1649/tree-sitter-typescript vendors, and

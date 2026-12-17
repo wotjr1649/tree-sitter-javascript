@@ -149,3 +149,139 @@ foo; };
             (comment))
           (expression_statement
             (identifier)))))))
+
+==================
+A line break ends a declaration whose block-bodied arrow is a callee
+==================
+
+const e = () => {}()
+let y = 2;
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (number))))
+
+==================
+A line break ends an assignment whose block-bodied arrow is a callee
+==================
+
+x = () => {}()
+let y = 2;
+
+---
+
+(program
+  (expression_statement
+    (identifier)
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (number))))
+
+==================
+The statement after a block-bodied arrow callee keeps its own line
+==================
+
+const e = () => {}()
+foo();
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments))))
+
+==================
+A comment before the line break after a block-bodied arrow callee
+==================
+
+const e = () => {}() // c
+let y = 2;
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block))
+    (comment))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (number))))
+
+==================
+A class field whose block-bodied arrow is a callee ends at a line break
+==================
+
+class A {
+  f = () => {}()
+  g = 1
+}
+
+---
+
+(program
+  (class_declaration
+    name: (identifier)
+    body: (class_body
+      member: (field_definition
+        property: (property_identifier))
+      (ERROR
+        parameters: (formal_parameters)
+        (statement_block))
+      member: (field_definition
+        property: (property_identifier)
+        value: (number)))))
+
+==================
+Two declarations with block-bodied arrow callees end at their line breaks
+==================
+
+const e = () => {}()
+let y = () => {}()
+let z = 3;
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (number))))
