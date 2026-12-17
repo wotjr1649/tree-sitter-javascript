@@ -33,7 +33,7 @@
    }
   },
   "cases_file": "cases.jsonl",
-  "cases_sha256": "4a699a162fab66b442d622ced4f752203f0f34290c95b7fd3ea44c28f7b42b77",
+  "cases_sha256": "173451194267927143bb9d9268c2151dd7bf93f6f85818cafe9d9ca5b9a81531",
   "runner": "run.mjs",
   "runner_sha256": "1b5426fb0947aea67d3162e79bfdb1b30eff9eee1eba1661b46d2a27de3fd289"
  },
@@ -48442,6 +48442,711 @@
   {
    "id": "async-newline-member/bare",
    "sha256": "3e106ac8eef22efc333ec07d4bbd0a2aac6e618ec7e1c62d99cf1146479c649d",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/in",
+   "sha256": "a92121de89f1abb4069446f655f563c8088017321882380938ca2ace0563b3bf",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token, expected \",\" (1:11)",
+      "at": 11
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected `,` or `)` but found `in`",
+      "at": 11
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected `,` or `)` but found `in`",
+      "at": 11
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/instanceof",
+   "sha256": "678952eb0bcae45bfba1bbf4787de9d4cd1ba1b75e7d233e66110beaa8fc52b0",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:13)",
+      "at": 13
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/call",
+   "sha256": "5fde082e238c72b899eed6d746e77d749088578fbc65cb022f63310fd774b323",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:13)",
+      "at": 13
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/member",
+   "sha256": "2eaaea05cb1d01a2fed9ab1a3963879ec5cc99f8b619bb1c0d44fddc229cde05",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:12)",
+      "at": 12
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/optional-member",
+   "sha256": "5d9ab81aeb765f8cf06e517077054b9aa7be3c83706b63e95b7c1da717fb4928",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:12)",
+      "at": 12
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/conditional",
+   "sha256": "61f648faa2b9b9efc6e93b6e0d0c7da201e44a3ce3f05727b4c4420d7ece98c9",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:13)",
+      "at": 13
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/logical-or",
+   "sha256": "821ab0b0658368d54054e7aceaba828f54df060effd98de090580ff29aeebacd",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:13)",
+      "at": 13
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/logical-and",
+   "sha256": "4342916dfbbb52ad7a9755b478f5176677d7a85f42c78fbd443957a5c5cb9e5d",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:13)",
+      "at": 13
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/nullish",
+   "sha256": "bb3bfce4549fea41aae2ec9b10ee27bbbda97b6d96462bbb5fb0b7b5808ea401",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:13)",
+      "at": 13
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/field-in",
+   "sha256": "fe41c8f72963c7a5950f46a776c5cba0a778c52cdacc4ebc8e376d5b54465b85",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:26)",
+      "at": 26
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected `;` but found `in`",
+      "at": 23
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected `;` but found `in`",
+      "at": 23
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/array-plus",
+   "sha256": "d6d09bee970b4fead5a674dbba97538327937c09d7a14adc0c4c933f0afb7b2f",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token, expected \",\" (1:10)",
+      "at": 10
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected `,` or `]` but found `+`",
+      "at": 10
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected `,` or `]` but found `+`",
+      "at": 10
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/async-call",
+   "sha256": "2fdca4c5522622e8564f078bb783f94938da1eed9bcf547314251a4e3caeb453",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:19)",
+      "at": 19
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 18
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 18
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/async-in",
+   "sha256": "61ae6005b2d591efc34eb6686bc164f870b2ef6d6024386871c5eac792b310a2",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token, expected \",\" (1:17)",
+      "at": 17
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected `,` or `)` but found `in`",
+      "at": 17
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected `,` or `)` but found `in`",
+      "at": 17
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/comment-in",
+   "sha256": "230875cf495ef49cacd95a284cf04905c7631c7fe097b4d64113c433523db2ff",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token, expected \",\" (1:19)",
+      "at": 19
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected `,` or `)` but found `in`",
+      "at": 19
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected `,` or `)` but found `in`",
+      "at": 19
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/equality",
+   "sha256": "5471c4e5479f2024a6f9de8491ac76fdc018362efd5a2ba78e421580c2db90a1",
+   "sourceType": "module",
+   "verdict": "syntax",
+   "babel": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Unexpected token (1:13)",
+      "at": 13
+     }
+    ]
+   },
+   "oxc": {
+    "class": "syntax",
+    "errors": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ],
+    "errorsWithSemantic": [
+     {
+      "message": "Expected a semicolon or an implicit semicolon after a statement, but found none",
+      "at": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "arrow-block-operand/parenthesized-call",
+   "sha256": "3598bb7fd7d62a7bcfac98cd52e2f29d04584b35d4491173e572be4b5532337a",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/async-parenthesized-call",
+   "sha256": "63c7cb19bdd89a22715c2d59c4f7b33673d33063cf5f99d7b7b67cd8abe3a6f1",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/comma",
+   "sha256": "fa4af2709c2460b8cfbd613e26e3af38321037749a0a2ecbf2fa4ce257273c88",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/conditional-branch",
+   "sha256": "276cdf9992ef4c2754f2af6c042ba6c1b472c73182bfb03181a893f9357a8652",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/arguments",
+   "sha256": "22330165f6489f3f4f1c4b342c53f1cccaa835453c7a21ef3fd4f0525f6a3a89",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/array",
+   "sha256": "ced601f94e3bff20c66eb79d41aa4f955bcaf642dcc55aae60680b1d7189dff1",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/object-value",
+   "sha256": "eaf466daf799a2f032ee879880a579c14f50e2103825e996ff7fcc9f81775830",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/jsx-attribute",
+   "sha256": "ccf78296b45c7773fd84676244cb13b86b6606625ba1efec44c23468ae47b71e",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/template-substitution",
+   "sha256": "ac91e1f3ccd78c561912a625f114680d09570985b7ab090bd6a39d8565b14e90",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/comment-comma",
+   "sha256": "22a976f884f3ac7730ccb9e308068c51e9e19192b3d13efbbe05ba5eb8f2486b",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/line-comment",
+   "sha256": "813a13aa5176e09a0c2d2a5b728e843b331ceba1f19c0061a94a2d6d5494c489",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/end-of-input",
+   "sha256": "d2694acea9febd1fed8c365fb7f2968856000f9beebf86bf3652456fedded3e4",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/block-end",
+   "sha256": "7ef61a1224e38f476f10ba73c458944f666cd0a0a1353f69144332527a8f130e",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/concise-object-plus",
+   "sha256": "d80b8ba3c70d315bbd4a925a97ed47274c55c9ef416a070649ce0f316ca16297",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/nested-arrow",
+   "sha256": "f41c3181bf205e9daca22756a71c762bc8d26d8fdc0c47d3cae615451ed28689",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/for-init",
+   "sha256": "f450caa59becb8b2cb29173abd9baecb680e37b015d9a1d34fb8e612056bf15f",
+   "sourceType": "module",
+   "verdict": "accept",
+   "babel": {
+    "class": "accept",
+    "errors": []
+   },
+   "oxc": {
+    "class": "accept",
+    "errors": [],
+    "errorsWithSemantic": []
+   }
+  },
+  {
+   "id": "arrow-block-operand/async-comment-statement",
+   "sha256": "19c98da8157aebb0dd1f07b797ef9f47ae5dc3750cfe37e2aec287a3bf9a39cb",
    "sourceType": "module",
    "verdict": "accept",
    "babel": {
