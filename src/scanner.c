@@ -42,6 +42,10 @@ enum TokenType {
     POSTFIX_UPDATE_END,
     AWAIT_USING_ASI,
     CONTEXT_AWAIT,
+    LEAVE_ARROW_BODY,
+    ENTER_ARROW_BLOCK,
+    ENTER_ASYNC_ARROW_BLOCK,
+    ARROW_BODY_OPERAND,
 };
 
 enum Context {
@@ -852,18 +856,35 @@ bool tree_sitter_javascript_external_scanner_scan(void *payload, TSLexer *lexer,
         return leave_context(scanner, lexer, LEAVE_CONTEXT);
     }
 
-    if (valid_symbols[ENTER_PLAIN_EXPRESSION] || valid_symbols[ENTER_ASYNC_ARROW]) {
-        unsigned token = valid_symbols[ENTER_ASYNC_ARROW] ? ENTER_ASYNC_ARROW :
-                         ENTER_PLAIN_EXPRESSION;
+    // A block-bodied arrow is no operand: on its line only a token that can follow an assignment expression ends it.
+    if (valid_symbols[LEAVE_ARROW_BODY]) {
         lexer->mark_end(lexer);
-        unsigned flags = 0;
-        if (token == ENTER_ASYNC_ARROW) {
+        ASITrivia trivia = {0};
+        ASILookahead next = scan_asi_trivia(lexer, &trivia, valid_symbols[HTML_COMMENT], false, RANGE_IGNORE, false);
+        if (trivia.newline || next == ASI_END || (next == ASI_NEXT_TOKEN && at_concise_body_end(lexer))) {
+            return leave_context(scanner, lexer, LEAVE_ARROW_BODY);
+        }
+        lexer->result_symbol = ARROW_BODY_OPERAND;
+        return true;
+    }
+
+    // An arrow body that starts with '{' is a block, never a concise body holding an object.
+    if (valid_symbols[ENTER_PLAIN_EXPRESSION] || valid_symbols[ENTER_ASYNC_ARROW] ||
+        valid_symbols[ENTER_ARROW_BLOCK] || valid_symbols[ENTER_ASYNC_ARROW_BLOCK]) {
+        bool async = valid_symbols[ENTER_ASYNC_ARROW] || valid_symbols[ENTER_ASYNC_ARROW_BLOCK];
+        lexer->mark_end(lexer);
+        unsigned flags = async ? AWAIT_CONTEXT : 0;
+        bool block = false;
+        if (async || valid_symbols[ENTER_ARROW_BLOCK]) {
             ASITrivia trivia = {.allow_inline_open = true};
             ASILookahead next = scan_asi_trivia(lexer, &trivia, valid_symbols[HTML_COMMENT], true, RANGE_IGNORE, false);
             if (next >= ASI_ANNEX) next = scan_past_annex(lexer, &trivia, RANGE_IGNORE);
-            flags = AWAIT_CONTEXT;
-            if (next != ASI_NEXT_TOKEN || lexer->lookahead != '{') flags |= ASYNC_ARROW_CONTEXT;
+            block = next == ASI_NEXT_TOKEN && lexer->lookahead == '{';
+            if (async && !block) flags |= ASYNC_ARROW_CONTEXT;
         }
+        unsigned token = async ? (block ? ENTER_ASYNC_ARROW_BLOCK : ENTER_ASYNC_ARROW)
+                               : (block ? ENTER_ARROW_BLOCK : ENTER_PLAIN_EXPRESSION);
+        if (!valid_symbols[token]) token = async ? ENTER_ASYNC_ARROW : ENTER_PLAIN_EXPRESSION;
         enter_context(scanner, flags);
         lexer->result_symbol = token;
         return true;
