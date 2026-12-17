@@ -63,6 +63,8 @@ enum {
     ASI_PENDING = 0x4000,
     ANNEX_PREFIX_PENDING = 0x2000,
     DECLARATION_PENDING = 0x1000,
+    // No other path sets both bits: recovery from _arrow_body_operand may end its statement at a line break.
+    ARROW_RECOVERY = ANNEX_PREFIX_PENDING | DECLARATION_PENDING,
     SCOPE_BYTES = TREE_SITTER_SERIALIZATION_BUFFER_SIZE - SCOPE_HEADER_SIZE,
 };
 
@@ -813,10 +815,20 @@ bool tree_sitter_javascript_external_scanner_scan(void *payload, TSLexer *lexer,
     Scanner *scanner = payload;
     if (valid_symbols[TEMPLATE_CHARS]) {
         if (valid_symbols[AUTOMATIC_SEMICOLON]) {
-            return false;
+            // Recovery ignores an empty token that leaves the state unchanged; clearing the flag changes it.
+            if (scanner->pending_token != ARROW_RECOVERY) return false;
+            lexer->mark_end(lexer);
+            ASITrivia trivia = {0};
+            scan_asi_trivia(lexer, &trivia, false, false, RANGE_IGNORE, false);
+            // A comment before the line break is lexed first; the next call starts after it.
+            if (!trivia.newline || (trivia.comment && !trivia.leading_non_cr_break)) return false;
+            scanner->pending_token = 0;
+            lexer->result_symbol = AUTOMATIC_SEMICOLON;
+            return true;
         }
         return scan_template_chars(lexer);
     }
+    if (scanner->pending_token == ARROW_RECOVERY) scanner->pending_token = 0;
 
     if (scanner->pending_token) {
         if (scanner->pending_token == ASI_PENDING && valid_symbols[AUTOMATIC_SEMICOLON]) {
@@ -864,6 +876,8 @@ bool tree_sitter_javascript_external_scanner_scan(void *payload, TSLexer *lexer,
         if (trivia.newline || next == ASI_END || (next == ASI_NEXT_TOKEN && at_concise_body_end(lexer))) {
             return leave_context(scanner, lexer, LEAVE_ARROW_BODY);
         }
+        // Recovery from this error may end the statement at the next line break.
+        scanner->pending_token = ARROW_RECOVERY;
         lexer->result_symbol = ARROW_BODY_OPERAND;
         return true;
     }
