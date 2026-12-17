@@ -38,9 +38,6 @@ Consumers are Rust programs that depend on a release tag of this repository (ADR
   accepted (owner decisions, 2026-11-19 and 2026-11-22). Grammar restrictions such as `for (using x in o);` or
   `await using` in a non-async function are defects, not early errors (#26).
 - Hyphens after a dot in JSX member tag names (e.g. `<A.b-c/>`) are a non-goal and remain syntax errors.
-- Known gap: a block-bodied arrow function as the operand of a binary, call, member or conditional expression on the
-  same line or inside brackets (`f(() => {} in x)`, `x = () => {} + 1;`) parses without error although Babel and oxc
-  reject it; the scanner only ends such an arrow at a line break, and closing the gap needs a `grammar.js` change.
 - The generate command reads the ABI from `ci/tree-sitter-abi.txt`. The Rust binding's `tree-sitter` range in
   `Cargo.toml` is its runtime lower bound. Changing the ABI or that lower bound requires owner approval and a major
   release. Only the Rust binding exists (ADR-0003): the Go, Node, Python, Swift and C bindings and their build files
@@ -48,8 +45,8 @@ Consumers are Rust programs that depend on a release tag of this repository (ADR
   `cargo test` on Linux, Windows and macOS; the Rust binding test sets the language on a parser and parses a small
   input.
 - Keep the grammar name `javascript` and the C symbol `tree_sitter_javascript`.
-- Keep the v4.1.0 external-token names and order throughout 4.x and 5.x because TypeScript vendors them,
-  and make any change to either in a major release.
+- Keep the v6.0.0 external-token names and order throughout 6.x because TypeScript vendors them; change either only
+  in a major release.
 - CI keeps the generated-source check, `tree-sitter test`, `cargo test` (the binding test, the oracle replay in
   `tests/oracle.rs` and the version, ABI and name agreement in `tests/manifests.rs`), the examples parse, fuzz, lint
   and the node-types snapshot. The oracle verdict regeneration is `workflow_dispatch` only.

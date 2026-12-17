@@ -7,6 +7,63 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+The next release is a major release: it adds external tokens, which wotjr1649/tree-sitter-typescript vendors, and
+changes the CST of one valid input shape. `node-types.json`, the grammar name, the C entry point and ABI 15 are
+unchanged (2,842 LR states, 319 symbols, 40 external tokens; v5.0.0 has 2,838, 315 and 36). In the examples below, `⏎`
+denotes a line feed.
+
+The full CSTs of 5,933 inputs (corpus, oracle cases, examples, highlight and tags fixtures, and the JavaScript files of
+the npm packages three 0.160.0, lodash 4.17.21 and jquery 3.7.1) were compared with v5.0.0: none changes. The changes
+below show only in the new oracle cases and corpus tests. Incremental reparses after 8,346 single edits on the examples
+and npm files match fresh parses.
+
+### Changed
+
+- BREAKING: four external tokens are appended to `externals` after `_context_await`: `_leave_arrow_body`,
+  `_enter_arrow_block`, `_enter_async_arrow_block` and `_arrow_body_operand`. The 36 existing tokens keep their
+  names and order. Migration: a grammar that vendors `grammar.js` (tree-sitter-typescript) must append the same four
+  tokens to its scanner's token enum, in this order, and return them as `src/scanner.c` does.
+- BREAKING: a comment after `async` and before a line break in an arrow body now belongs to the expression statement
+  `async`, as it already did in a function body. For
+
+  ```js
+  const f = () => { async/* a */
+  foo; };
+  ```
+
+  v5.0.0 gave
+
+  ```
+  (statement_block (expression_statement (identifier)) (comment) (expression_statement (identifier)))
+  ```
+
+  and this release gives
+
+  ```
+  (statement_block (expression_statement (identifier) (comment)) (expression_statement (identifier)))
+  ```
+
+  The same holds for async arrows. Migration: a query or walker that expected such a comment as a sibling of the
+  statement finds it as the statement's last child. Before, the scanner state after `async` in an arrow body also
+  allowed class-member markers, which a function body does not; arrow bodies now use the function-body state. Oracle
+  case `arrow-block-operand/async-comment-statement`, corpus test "A comment after async ends its statement in an
+  arrow body as in a function body".
+
+### Fixed
+
+- A block-bodied arrow function is no operand of a binary, call, member, optional-chain or conditional expression on
+  its line or inside brackets. `f(() => {} in x);`, `x = () => {} instanceof F;`, `x = () => {}();`,
+  `x = () => {}.a;`, `x = () => {}?.a;`, `x = () => {} ? a : b;`, `x = () => {} || 1;`, `&&`, `??`, `==`,
+  `[() => {} + 1];`, `class A { f = () => {} in x }`, `x = async () => {}();` and `f(async () => {} in x);` were
+  accepted, and `@babel/parser` 8.1.2 and `oxc-parser` 0.159.0 reject them all; they are now errors, shown as an
+  `ERROR` node at the operator. ECMAScript reads a concise body only with `[lookahead ≠ {]`, so an arrow body that
+  starts with `{` is a block (`_enter_arrow_block`, `_enter_async_arrow_block`), and the scanner ends the block
+  with `_leave_arrow_body` only before a line break, the end of input or one of `, : ; ) ] }`. Before any other
+  token it returns `_arrow_body_operand`, which no rule accepts. `(() => {})();`, `x = () => {}, y;`,
+  `f(() => {}, 1);`, `x = a ? () => {} : b;`, `x = () => ({}) + 1;`, the line-broken forms fixed in 5.0.0 and the
+  other accepted guards in the oracle cases are unchanged. Oracle cases `arrow-block-operand/*` (15 rejected inputs
+  on which both tools agree and 17 accepted ones), corpus tests in `arrow_block_operand.txt`.
+
 ## [5.0.0] - 2026-12-17
 
 Compared with v4.8.0, this major release changes concrete syntax trees (CSTs) for some JavaScript inputs that parsed
