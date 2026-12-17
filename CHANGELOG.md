@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.1.0] - 2026-12-17
+
 ### Fixed
 
 - Error recovery after a block-bodied arrow used as an operand on its line no longer runs into the next line (#106).
@@ -1254,6 +1256,7 @@ Not fixed in 2.0.0; tracked as GitHub Issues where a number is given:
   build as `cp310-abi3`, and `make install` leaves the pkg-config description empty and prefixes absolute paths
   ([#22](https://github.com/wotjr1649/tree-sitter-javascript/issues/22)).
 
+[6.1.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v6.0.0...v6.1.0
 [6.0.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v5.0.0...v6.0.0
 [5.0.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.8.0...v5.0.0
 [4.8.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.7.0...v4.8.0
