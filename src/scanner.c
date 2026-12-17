@@ -450,12 +450,14 @@ static bool semicolon_before_next_token(TSLexer *lexer, const bool *valid_symbol
 }
 
 static bool ends_before_next_token(TSLexer *lexer, const bool *valid_symbols, ASILookahead next, bool leaving_expression) {
-    if (next == ASI_SLASH) return valid_symbols[ARROW_FUNCTION_END];
+    // The trivia scan has already consumed a '-' or '<' that starts no HTML-like comment.
+    if (next == ASI_SLASH || next == ASI_MINUS || next == ASI_LESS_THAN) return valid_symbols[ARROW_FUNCTION_END];
     if (next != ASI_NEXT_TOKEN) return false;
     int32_t c = lexer->lookahead;
-    // A block-bodied arrow is no binary operand, so `in` or `instanceof` on the next line starts a new member.
-    return (valid_symbols[ARROW_FUNCTION_END] &&
-            (c == '`' || c == '[' || c == 'i' || (leaving_expression && c == '*'))) ||
+    // A block-bodied arrow is no operand of a call or a binary operator, so one of these on the next line starts a
+    // new statement or member.
+    return (valid_symbols[ARROW_FUNCTION_END] && (c == '`' || c == '[' || c == 'i' || c == '(' || c == '+' || c == '.' ||
+                                                  c == '?' || (leaving_expression && c == '*'))) ||
            (valid_symbols[POSTFIX_UPDATE_END] && c == '`');
 }
 
