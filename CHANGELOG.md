@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-The next release is a major release: it adds external tokens, which wotjr1649/tree-sitter-typescript vendors, and
+## [6.0.0] - 2026-12-17
+
+This major release adds external tokens, which wotjr1649/tree-sitter-typescript vendors, and
 changes the CST of one valid input shape. `node-types.json`, the grammar name, the C entry point and ABI 15 are
 unchanged (2,842 LR states, 319 symbols, 40 external tokens; v5.0.0 has 2,838, 315 and 36). In the examples below, `⏎`
 denotes a line feed.
@@ -1239,6 +1241,7 @@ Not fixed in 2.0.0; tracked as GitHub Issues where a number is given:
   build as `cp310-abi3`, and `make install` leaves the pkg-config description empty and prefixes absolute paths
   ([#22](https://github.com/wotjr1649/tree-sitter-javascript/issues/22)).
 
+[6.0.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v5.0.0...v6.0.0
 [5.0.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.8.0...v5.0.0
 [4.8.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.7.0...v4.8.0
 [4.7.0]: https://github.com/wotjr1649/tree-sitter-javascript/compare/v4.6.0...v4.7.0
